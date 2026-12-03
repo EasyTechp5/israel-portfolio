@@ -4,6 +4,7 @@ import LagosClock from "@/components/LagosClock";
 import { Calendar, MessageCircle, Mail, MapPin, Globe, Clock, Users, ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
+import Stepper from "@/components/Stepper";
 
 export const metadata: Metadata = {
   title: "Contact | Israel Afolabi",
@@ -135,15 +136,7 @@ export default function ContactPage() {
           <Reveal>
             <div className="mb-16">
               <h2 className="text-center mb-8" style={{ fontSize: "clamp(1.5rem,3vw,2rem)" }}>What happens next</h2>
-              <div className="grid gap-5 md:grid-cols-3">
-                {steps.map((st) => (
-                  <div key={st.n} className="card p-7" style={{ borderTop: "3px solid var(--primary-fill)" }}>
-                    <span className="mono-label" style={{ color: "var(--primary-text)" }}>Step {st.n}</span>
-                    <h3 className="my-2">{st.t}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{st.d}</p>
-                  </div>
-                ))}
-              </div>
+              <Stepper steps={steps.map((st) => ({ title: st.t, desc: st.d }))} />
             </div>
           </Reveal>
 

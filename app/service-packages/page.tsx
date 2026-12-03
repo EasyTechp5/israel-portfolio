@@ -7,6 +7,10 @@ import {
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import TierFinder from "@/components/TierFinder";
+import SectionNav from "@/components/SectionNav";
+import Explorer from "@/components/Explorer";
+import Stepper from "@/components/Stepper";
+import CompareTable from "@/components/CompareTable";
 
 export const metadata: Metadata = {
   title: "Pricing | Israel Afolabi",
@@ -152,16 +156,14 @@ const faqs = [
   },
 ];
 
-function Cell({ value }: { value: boolean | string }) {
-  if (typeof value === "string") {
-    return <span className="text-sm font-medium" style={{ color: "var(--text-body)" }}>{value}</span>;
-  }
-  return value ? (
-    <Check className="w-[18px] h-[18px] mx-auto" style={{ color: "var(--success)" }} aria-label="Included" />
-  ) : (
-    <Minus className="w-[18px] h-[18px] mx-auto" style={{ color: "var(--text-subtle)", opacity: 0.5 }} aria-label="Not included" />
-  );
-}
+const NAV = [
+  { id: "tiers", label: "Packages" },
+  { id: "compare", label: "Compare" },
+  { id: "included", label: "Always included" },
+  { id: "how", label: "How it works" },
+  { id: "covers", label: "What can be built" },
+  { id: "faq", label: "Questions" },
+];
 
 export default function PricingPage() {
   return (
@@ -194,8 +196,10 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <SectionNav items={NAV} />
+
       {/* ══════════════ TIERS ══════════════ */}
-      <section className="section-padding" style={{ paddingTop: "3rem" }}>
+      <section id="tiers" data-anchor className="section-padding" style={{ paddingTop: "3rem" }}>
         <div className="container-wide">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             {tiers.map((t, i) => (
@@ -294,7 +298,7 @@ export default function PricingPage() {
       </section>
 
       {/* ══════════════ COMPARISON ══════════════ */}
-      <section className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
+      <section id="compare" data-anchor className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
         <div className="container-wide">
           <Reveal>
             <div className="max-w-2xl mb-12">
@@ -306,67 +310,12 @@ export default function PricingPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={80}>
-            <div className="card overflow-hidden">
-              <div style={{ overflowX: "auto" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "44rem" }}>
-                  <thead>
-                    <tr style={{ backgroundColor: "var(--bg-inset)" }}>
-                      <th
-                        className="text-left text-sm font-semibold"
-                        style={{ padding: "1rem 1.25rem", color: "var(--text-primary)" }}
-                      >
-                        &nbsp;
-                      </th>
-                      {tiers.map((t) => (
-                        <th
-                          key={t.name}
-                          className="text-center text-sm font-semibold"
-                          style={{
-                            padding: "1rem 1.25rem",
-                            color: t.featured ? "var(--primary-text)" : "var(--text-primary)",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {t.name}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparison.map((row) => (
-                      <tr key={row.label}>
-                        <td
-                          className="text-sm"
-                          style={{ padding: "0.85rem 1.25rem", borderTop: "1px solid var(--border)", color: "var(--text-body)" }}
-                        >
-                          {row.label}
-                        </td>
-                        {row.values.map((v, i) => (
-                          <td
-                            key={i}
-                            className="text-center"
-                            style={{
-                              padding: "0.85rem 1.25rem",
-                              borderTop: "1px solid var(--border)",
-                              backgroundColor: tiers[i].featured ? "var(--primary-soft)" : undefined,
-                            }}
-                          >
-                            <Cell value={v} />
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </Reveal>
+          <CompareTable tiers={tiers.map((t) => t.name)} rows={comparison} />
         </div>
       </section>
 
       {/* ══════════════ ALWAYS INCLUDED ══════════════ */}
-      <section className="section-padding">
+      <section id="included" data-anchor className="section-padding">
         <div className="container-wide">
           <Reveal>
             <div className="max-w-2xl mb-12">
@@ -449,7 +398,7 @@ export default function PricingPage() {
       </section>
 
       {/* ══════════════ PROCESS ══════════════ */}
-      <section className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
+      <section id="how" data-anchor className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
         <div className="container-wide">
           <Reveal>
             <div className="max-w-2xl mb-12">
@@ -461,27 +410,12 @@ export default function PricingPage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {process.map((p, i) => (
-              <Reveal key={p.step} delay={i * 80}>
-                <div className="card card-hover p-7 h-full">
-                  <span
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-sm font-bold mb-5"
-                    style={{ backgroundColor: "var(--primary-fill)", color: "#fff", fontFamily: "var(--font-display)" }}
-                  >
-                    {p.step}
-                  </span>
-                  <h3 className="mb-2">{p.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{p.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Stepper steps={process.map((p) => ({ title: p.title, desc: p.desc }))} />
         </div>
       </section>
 
       {/* ══════════════ CAPABILITIES ══════════════ */}
-      <section className="section-padding">
+      <section id="covers" data-anchor className="section-padding">
         <div className="container-wide">
           <Reveal>
             <div className="max-w-2xl mb-12">
@@ -494,22 +428,28 @@ export default function PricingPage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-px rounded-2xl overflow-hidden"
-            style={{ backgroundColor: "var(--border)", border: "1px solid var(--border)" }}>
-            {capabilities.map((c, i) => (
-              <Reveal key={c.area} delay={Math.min(i, 6) * 50}>
-                <div className="p-6 h-full" style={{ backgroundColor: "var(--bg)" }}>
-                  <div className="flex items-start gap-3">
-                    <Sparkles className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: "var(--primary-text)" }} />
-                    <div>
-                      <h3 className="mb-1.5" style={{ fontSize: "1rem" }}>{c.area}</h3>
-                      <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{c.items}</p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Explorer
+            label="Kinds of systems"
+            items={capabilities.map((c) => ({
+              label: c.area,
+              panel: (
+                <>
+                  <h3 className="mb-5" style={{ fontSize: "clamp(1.4rem,2.4vw,1.8rem)" }}>{c.area}</h3>
+                  <ul className="space-y-3 mb-7">
+                    {c.items.split(", ").map((it) => (
+                      <li key={it} className="flex items-start gap-2.5" style={{ color: "var(--text-body)" }}>
+                        <Sparkles className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: "var(--primary-text)" }} aria-hidden />
+                        {it.charAt(0).toUpperCase() + it.slice(1)}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={`https://wa.me/2348139464398?text=${encodeURIComponent(`Hi Israel, I would like to discuss ${c.area.toLowerCase()} automation.`)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                    Ask about this <ArrowRight className="w-4 h-4" />
+                  </a>
+                </>
+              ),
+            }))}
+          />
 
           <Reveal delay={100}>
             <p className="text-center text-sm mt-8" style={{ color: "var(--text-subtle)" }}>
@@ -524,7 +464,7 @@ export default function PricingPage() {
       </section>
 
       {/* ══════════════ FAQ ══════════════ */}
-      <section className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
+      <section id="faq" data-anchor className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
         <div className="container-wide">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <Reveal className="lg:col-span-5">

@@ -10,6 +10,7 @@ export default function BlogList({ posts }: { posts: P[] }) {
   const cats = useMemo(() => ["All", ...Array.from(new Set(posts.map((p) => p.category)))], [posts]);
   const [cat, setCat] = useState("All");
   const [q, setQ] = useState("");
+  const [limit, setLimit] = useState(9);
   const term = q.trim().toLowerCase();
   const shown = posts.filter(
     (p) => (cat === "All" || p.category === cat) && (!term || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(term)),
@@ -22,11 +23,11 @@ export default function BlogList({ posts }: { posts: P[] }) {
       <div className="flex flex-col gap-4 mb-8">
         <label className="project-search">
           <Search className="w-4 h-4" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search guides" aria-label="Search guides" />
+          <input value={q} onChange={(e) => { setQ(e.target.value); setLimit(9); }} placeholder="Search guides" aria-label="Search guides" />
         </label>
         <div className="flex flex-wrap gap-2">
           {cats.map((c) => (
-            <button key={c} type="button" className="topic-chip" aria-pressed={c === cat} data-on={c === cat} onClick={() => setCat(c)}>{c}</button>
+            <button key={c} type="button" className="topic-chip" aria-pressed={c === cat} data-on={c === cat} onClick={() => { setCat(c); setLimit(9); }}>{c}</button>
           ))}
         </div>
         <p className="text-sm" style={{ color: "var(--text-subtle)" }} aria-live="polite">
@@ -51,7 +52,7 @@ export default function BlogList({ posts }: { posts: P[] }) {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {rest.map((p) => (
+        {rest.slice(0, limit).map((p) => (
           <Link key={p.slug} href={`/blog/${p.slug}`} className="block h-full group">
             <article className="card card-hover p-7 h-full flex flex-col">
               <div className="flex items-center gap-2 mb-4 flex-wrap">
@@ -68,6 +69,11 @@ export default function BlogList({ posts }: { posts: P[] }) {
           </Link>
         ))}
       </div>
+      {rest.length > limit && (
+        <div className="text-center mt-10">
+          <button type="button" className="btn-secondary btn-lg" onClick={() => setLimit((n) => n + 9)}>Show more guides</button>
+        </div>
+      )}
       {shown.length === 0 && (
         <p className="text-center py-12" style={{ color: "var(--text-muted)" }}>Nothing matched. Try a broader word, or clear the filter.</p>
       )}

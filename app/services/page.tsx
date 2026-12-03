@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Calendar, MessageCircle, ArrowRight, Bot, Users, Zap, TrendingUp, CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import HandCostCalc from "@/components/HandCostCalc";
+import SectionNav from "@/components/SectionNav";
+import Explorer from "@/components/Explorer";
+import Stepper from "@/components/Stepper";
 
 export const metadata: Metadata = {
   title: "Services | Israel Afolabi",
@@ -82,6 +85,12 @@ const process = [
   { step: "04", title: "Handover & support", desc: "You get the live system, documentation and a support window so your team can hit the ground running." },
 ];
 
+const NAV = [
+  { id: "offer", label: "Services" },
+  { id: "cost", label: "Your numbers" },
+  { id: "process", label: "How we work" },
+];
+
 export default function ServicesPage() {
   return (
     <>
@@ -112,31 +121,24 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <SectionNav items={NAV} />
+
       {/* ══════════════ SERVICES ══════════════ */}
-      <section className="section-padding" style={{ paddingTop: "3rem" }}>
+      <section id="offer" data-anchor className="section-padding">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {services.map((s, i) => {
+          <Explorer
+            label="Services"
+            items={services.map((s) => {
               const Icon = s.icon;
-              return (
-                <Reveal key={s.title} delay={i * 70}>
-                  <div className="card card-hover p-8 h-full flex flex-col">
-                    <div className="flex items-start gap-4 mb-5">
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: "var(--primary-soft)", border: "1px solid var(--primary-line)" }}
-                      >
-                        <Icon className="w-[22px] h-[22px]" style={{ color: "var(--primary-text)" }} />
-                      </div>
-                      <div>
-                        <h2 className="text-xl mb-1" style={{ fontSize: "1.375rem" }}>{s.title}</h2>
-                        <p className="text-sm font-medium" style={{ color: "var(--primary-text)" }}>{s.tagline}</p>
-                      </div>
-                    </div>
-
+              return {
+                label: s.title,
+                icon: <Icon className="w-5 h-5 flex-shrink-0" aria-hidden />,
+                panel: (
+                  <>
+                    <h2 className="mb-1" style={{ fontSize: "clamp(1.5rem,2.6vw,2rem)" }}>{s.title}</h2>
+                    <p className="text-sm font-medium mb-4" style={{ color: "var(--primary-text)" }}>{s.tagline}</p>
                     <p className="leading-relaxed mb-6" style={{ color: "var(--text-muted)" }}>{s.desc}</p>
-
-                    <ul className="space-y-2.5 mb-7">
+                    <ul className="grid sm:grid-cols-2 gap-2.5 mb-7">
                       {s.features.map((f) => (
                         <li key={f} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--text-body)" }}>
                           <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "var(--primary-text)" }} />
@@ -144,29 +146,23 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-
-                    <a
-                      href={`https://wa.me/2348139464398?text=${encodeURIComponent(`Hi Israel, I am interested in: ${s.title}`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-secondary w-full mt-auto"
-                    >
+                    <a href={`https://wa.me/2348139464398?text=${encodeURIComponent(`Hi Israel, I am interested in: ${s.title}`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary">
                       {s.cta} <ArrowRight className="w-4 h-4" />
                     </a>
-                  </div>
-                </Reveal>
-              );
+                  </>
+                ),
+              };
             })}
-          </div>
+          />
         </div>
       </section>
 
-      <section style={{ paddingBottom: "4rem" }}>
+      <section id="cost" data-anchor style={{ paddingBottom: "4rem" }}>
         <div className="container-wide"><Reveal><HandCostCalc /></Reveal></div>
       </section>
 
       {/* ══════════════ PROCESS ══════════════ */}
-      <section className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
+      <section id="process" data-anchor className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
         <div className="container-wide">
           <Reveal>
             <div className="max-w-2xl mb-14">
@@ -178,22 +174,7 @@ export default function ServicesPage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {process.map((p, i) => (
-              <Reveal key={p.step} delay={i * 80}>
-                <div className="card card-hover p-7 h-full">
-                  <span
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-sm font-bold mb-5"
-                    style={{ backgroundColor: "var(--primary-fill)", color: "#fff", fontFamily: "var(--font-display)" }}
-                  >
-                    {p.step}
-                  </span>
-                  <h3 className="mb-2">{p.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{p.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Stepper steps={process.map((p) => ({ title: p.title, desc: p.desc }))} />
         </div>
       </section>
 

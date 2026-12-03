@@ -4,17 +4,17 @@ import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react
 import Link from "next/link";
 import LogoMark from "@/components/LogoMark";
 import { usePathname } from "next/navigation";
-import { Calendar, ArrowRight, MessageCircle } from "lucide-react";
+import { Calendar, ArrowRight, MessageCircle, DoorOpen, User, Wrench, Tag, LayoutGrid, BookOpen, FileText, Mail } from "lucide-react";
 
 const links = [
-  { href: "/", label: "Room" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/service-packages", label: "Pricing" },
-  { href: "/projects", label: "Work" },
-  { href: "/blog", label: "Blog" },
-  { href: "/resume", label: "Resume" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Room", icon: DoorOpen, desc: "Walk around the 3D studio" },
+  { href: "/about", label: "About", icon: User, desc: "My story and skills" },
+  { href: "/services", label: "Services", icon: Wrench, desc: "What I can do for you" },
+  { href: "/service-packages", label: "Pricing", icon: Tag, desc: "Packages and prices" },
+  { href: "/projects", label: "Work", icon: LayoutGrid, desc: "Things I have built" },
+  { href: "/blog", label: "Blog", icon: BookOpen, desc: "Practical AI guides" },
+  { href: "/resume", label: "Resume", icon: FileText, desc: "Experience and download" },
+  { href: "/contact", label: "Contact", icon: Mail, desc: "Start a conversation" },
 ];
 
 const CAL = "https://calendar.app.google/8Pfj98atpuSk14RH9";
@@ -130,14 +130,14 @@ export default function Navbar() {
 
           {/* Desktop nav: glass pill with a highlight that glides between links */}
           <nav
-            className="relative hidden lg:flex items-center gap-0.5"
+            className="nav-capsule hidden lg:flex"
             aria-label="Main"
             onMouseLeave={() => setHover(null)}
           >
             <span ref={pillRef} className="nav-pill" style={{ opacity: 0 }} aria-hidden />
             {links.map((l) => {
               const active = isActive(pathname, l.href);
-              const lit = active || hover === l.href;
+              const Icon = l.icon;
               return (
                 <Link
                   key={l.href}
@@ -149,13 +149,13 @@ export default function Navbar() {
                   onMouseEnter={() => setHover(l.href)}
                   onFocus={() => setHover(l.href)}
                   onBlur={() => setHover(null)}
-                  className="relative z-10 rounded-md px-3.5 py-2.5 text-[0.875rem] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
-                  style={{
-                    color: lit ? "var(--text-primary)" : "var(--text-muted)",
-                    fontWeight: active ? 600 : 500,
-                  }}
+                  className="nav-item"
+                  data-lit={target === l.href || undefined}
+                  data-room={l.href === "/" || undefined}
                 >
+                  <Icon className="nav-icon" aria-hidden />
                   {l.label}
+                  <span className="nav-tip" aria-hidden>{l.desc}</span>
                 </Link>
               );
             })}
@@ -197,23 +197,27 @@ export default function Navbar() {
           <nav className="container-wide pt-4 pb-12 flex flex-col" aria-label="Mobile">
             {links.map((l, i) => {
               const active = isActive(pathname, l.href);
+              const Icon = l.icon;
               return (
                 <Link
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className="nav-link-in group flex items-center gap-4 py-4"
+                  className="nav-link-in group flex items-center gap-4 py-3"
                   style={{ "--i": i, borderBottom: "1px solid var(--border)" } as React.CSSProperties}
                 >
-                  <span className="w-6 text-xs font-semibold tabular-nums" style={{ color: "var(--text-subtle)" }}>
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="nav-mobile-icon" data-on={active || undefined}>
+                    <Icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <span
-                    className="flex-1 text-[1.9rem] font-medium leading-none tracking-tight"
-                    style={{ fontFamily: "var(--font-display)", color: active ? "var(--primary-text)" : "var(--text-primary)" }}
-                  >
-                    {l.label}
+                  <span className="flex-1 min-w-0">
+                    <span
+                      className="block text-[1.45rem] font-medium leading-tight tracking-tight"
+                      style={{ fontFamily: "var(--font-display)", color: active ? "var(--primary-text)" : "var(--text-primary)" }}
+                    >
+                      {l.label}
+                    </span>
+                    <span className="block text-xs" style={{ color: "var(--text-subtle)" }}>{l.desc}</span>
                   </span>
                   {active && (
                     <span

@@ -8,6 +8,8 @@ import {
   X, ChevronLeft, ChevronRight, Check, Link2, Search,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SectionNav from "@/components/SectionNav";
+import Explorer from "@/components/Explorer";
 import { categories, byCategory, type Project } from "@/lib/projects";
 
 const CAL = "https://calendar.app.google/8Pfj98atpuSk14RH9";
@@ -29,10 +31,17 @@ const boundaries = [
   "Decisions where being wrong is costly and the output can't be checked",
 ];
 
+const NAV = [
+  { id: "browse", label: "Browse the work" },
+  { id: "fit", label: "When to automate" },
+];
+const PAGE = 12;
+
 export default function ProjectsPage() {
   const [active, setActive] = useState<string>("All");
   const [open, setOpen] = useState<number | null>(null);
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -141,8 +150,10 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <SectionNav items={NAV} />
+
       {/* ══════════════ FILTER + GRID ══════════════ */}
-      <section className="section-padding" style={{ paddingTop: "2rem" }}>
+      <section id="browse" data-anchor className="section-padding" style={{ paddingTop: "2rem" }}>
         <div className="container-wide">
 
           <Reveal>
@@ -158,7 +169,7 @@ export default function ProjectsPage() {
                     key={c.name}
                     role="tab"
                     aria-selected={on}
-                    onClick={() => { setActive(c.name); setOpen(null); }}  /* a new filter closes any open project */
+                    onClick={() => { setActive(c.name); setOpen(null); setLimit(PAGE); }}  /* a new filter closes any open project */
                     className="tab-link"
                   >
                     {c.name}
@@ -172,7 +183,7 @@ export default function ProjectsPage() {
               <input
                 type="search"
                 value={query}
-                onChange={(e) => { setQuery(e.target.value); setOpen(null); }}
+                onChange={(e) => { setQuery(e.target.value); setOpen(null); setLimit(PAGE); }}
                 placeholder="Search by tool or problem: WhatsApp, invoices, n8n…"
                 aria-label="Search the work"
               />
@@ -193,8 +204,8 @@ export default function ProjectsPage() {
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((p, i) => (
-              <Reveal key={p.slug} delay={Math.min(i, 8) * 50}>
+            {filtered.slice(0, limit).map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 3) * 60}>
                 <button
                   onClick={() => setOpen(i)}
                   aria-label={`View details: ${p.title}`}
@@ -236,11 +247,18 @@ export default function ProjectsPage() {
               </Reveal>
             ))}
           </div>
+          {filtered.length > limit && (
+            <div className="text-center mt-10">
+              <button type="button" className="btn-secondary btn-lg" onClick={() => setLimit((n) => n + PAGE)}>
+                Show more work
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
       {/* ══════════════ HOW I WORK ══════════════ */}
-      <section className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
+      <section id="fit" data-anchor className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
         <div className="container-wide">
           <Reveal>
             <div className="max-w-2xl mb-12">
@@ -253,38 +271,43 @@ export default function ProjectsPage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <Reveal>
-              <div className="card p-8 h-full">
-                <h3 className="mb-5">Where I add the most value</h3>
-                <ul className="space-y-3">
-                  {strengths.map((s) => (
-                    <li key={s} className="flex items-start gap-3">
-                      <Check className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: "var(--success)" }} />
-                      <span className="text-sm" style={{ color: "var(--text-body)" }}>{s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <div className="card p-8 h-full">
-                <h3 className="mb-5">Where I will tell you not to automate</h3>
-                <ul className="space-y-3">
-                  {boundaries.map((b) => (
-                    <li key={b} className="flex items-start gap-3">
-                      <X className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: "var(--accent-text)" }} />
-                      <span className="text-sm" style={{ color: "var(--text-body)" }}>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-sm mt-6 pt-5" style={{ color: "var(--text-subtle)", borderTop: "1px solid var(--border)" }}>
-                  Turning down the wrong project is cheaper for both of us than finishing it.
-                </p>
-              </div>
-            </Reveal>
-          </div>
+          <Explorer
+            layout="top"
+            label="When to automate"
+            items={[
+              {
+                label: "Where I add the most value",
+                panel: (
+                  <ul className="space-y-3">
+                    {strengths.map((s) => (
+                      <li key={s} className="flex items-start gap-3">
+                        <Check className="w-[18px] h-[18px] flex-shrink-0 mt-1" style={{ color: "var(--success)" }} />
+                        <span style={{ color: "var(--text-body)" }}>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+              {
+                label: "Where I will tell you not to automate",
+                panel: (
+                  <>
+                    <ul className="space-y-3">
+                      {boundaries.map((b) => (
+                        <li key={b} className="flex items-start gap-3">
+                          <X className="w-[18px] h-[18px] flex-shrink-0 mt-1" style={{ color: "var(--accent-text)" }} />
+                          <span style={{ color: "var(--text-body)" }}>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-sm mt-6 pt-5" style={{ color: "var(--text-subtle)", borderTop: "1px solid var(--border)" }}>
+                      Turning down the wrong project is cheaper for both of us than finishing it.
+                    </p>
+                  </>
+                ),
+              },
+            ]}
+          />
         </div>
       </section>
 

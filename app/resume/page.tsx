@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Download, FileText, Calendar, MessageCircle, ArrowRight, ExternalLink } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
+import SectionNav from "@/components/SectionNav";
+import Explorer from "@/components/Explorer";
 import { stats, services, links } from "@/lib/scene";
 
 export const metadata: Metadata = {
@@ -11,6 +13,40 @@ export const metadata: Metadata = {
 
 const CAL = "https://calendar.app.google/8Pfj98atpuSk14RH9";
 const WA = "https://wa.me/2348139464398?text=Hi%20Israel%2C%20I%20will%20love%20to%20have%20conversations%20with%20you";
+
+const NAV = [
+  { id: "glance", label: "At a glance" },
+  { id: "experience", label: "Experience" },
+  { id: "document", label: "Full resume" },
+];
+
+const roles = [
+  {
+    role: "AI Engineer / AI Automation Specialist", org: "EasyTech (Easy Technologies & Solutions)", when: "2023 – Present",
+    points: [
+      "Design, build and deploy LLM applications and agents for customer support, lead generation, content and operations.",
+      "Use Claude Code to turn product requirements into deployed full-stack applications.",
+      "Architect RAG pipelines and agentic workflows with tool calling.",
+      "Run automation audits, ship solutions and monitor live systems.",
+      "Train and mentor people to build chatbots, voice agents and content systems.",
+    ],
+  },
+  {
+    role: "Business Intelligence Analyst", org: "Euro Mega Atlantic Nig. Ltd", when: "Feb 2024 – Dec 2024",
+    points: [
+      "Automated recurring reporting and metric-validation pipelines.",
+      "Built Power BI dashboards and SQL data-cleaning routines for real-time visibility.",
+    ],
+  },
+  {
+    role: "IT Operations Associate", org: "New Globe / Eko Excel", when: "Oct 2023 – Feb 2024",
+    points: ["Monitored and troubleshot technology-enabled operations to minimise downtime.", "Documented recurring fixes."],
+  },
+  {
+    role: "Data Analytics Intern", org: "Lumi Data Solutions", when: "6 months",
+    points: ["Analysed datasets with SQL, Python and Excel.", "Built dashboards and reports."],
+  },
+];
 
 export default function ResumePage() {
   return (
@@ -42,8 +78,10 @@ export default function ResumePage() {
         </div>
       </section>
 
+      <SectionNav items={NAV} />
+
       {/* ══════════════ AT A GLANCE ══════════════ */}
-      <section style={{ paddingTop: "1rem" }}>
+      <section id="glance" data-anchor style={{ paddingTop: "2.5rem" }}>
         <div className="container-wide">
           <Reveal>
             <div className="card p-6 sm:p-8">
@@ -73,8 +111,35 @@ export default function ResumePage() {
         </div>
       </section>
 
+      {/* ══════════════ EXPERIENCE ══════════════ */}
+      <section id="experience" data-anchor className="section-padding">
+        <div className="container-wide">
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow">Experience</span>
+            <h2 className="mb-4">Where I have worked</h2>
+            <p className="section-lead">Choose a role to read what it involved.</p>
+          </div>
+          <Explorer
+            label="Roles"
+            items={roles.map((r) => ({
+              label: r.role,
+              note: r.when,
+              panel: (
+                <>
+                  <h3 className="mb-1" style={{ fontSize: "clamp(1.4rem,2.4vw,1.8rem)" }}>{r.role}</h3>
+                  <p className="font-medium mb-5" style={{ color: "var(--primary-text)" }}>{r.org}</p>
+                  <ul className="space-y-2.5">
+                    {r.points.map((pt) => <li key={pt} className="svc-fit">{pt}</li>)}
+                  </ul>
+                </>
+              ),
+            }))}
+          />
+        </div>
+      </section>
+
       {/* ══════════════ VIEWER ══════════════ */}
-      <section className="section-padding" style={{ paddingTop: "2.5rem" }}>
+      <section id="document" data-anchor className="section-padding" style={{ paddingTop: "1rem" }}>
         <div className="container-wide">
           <Reveal>
             <div className="card overflow-hidden">

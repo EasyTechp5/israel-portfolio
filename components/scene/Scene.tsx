@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { ArrowRight, BarChart3, Play, BookOpen, Briefcase, Calendar, CalendarDays, FileText, Layers, Mail, Moon, Plus, Minus, Sun, User, X } from "lucide-react";
 import { allPosts } from "@/lib/posts";
-import { sfx, startAmbient, stopAmbient } from "@/lib/ambient";
+import { startAmbient, stopAmbient } from "@/lib/ambient";
 import Typewriter from "@/components/Typewriter";
 import LogoMark from "@/components/LogoMark";
 import SceneIntro from "./SceneIntro";
@@ -228,12 +228,10 @@ export default function Scene({ children }: { children?: React.ReactNode }) {
   };
 
   const onReady = useCallback(() => setStageReady(true), []);
-  // The doors begin to open: the latch, the creak, a few footsteps, and the camera walks in.
+  // You are through the door (its sounds play in SceneIntro): the camera carries the walk on into the room.
   const onOpening = useCallback(() => {
     setEntered(true);
     api.current?.enter?.();
-    window.setTimeout(() => sfx("door"), 160);
-    [900, 1400, 1900, 2400].forEach((ms) => window.setTimeout(() => sfx("step"), ms));
   }, []);
   const onFail = useCallback(() => setMode("2d"), []);
   const onLamp = useCallback(() => setLamp((v) => !v), []);

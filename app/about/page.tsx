@@ -4,7 +4,8 @@ import { Calendar, MessageCircle, ArrowRight, CheckCircle2, Quote, ArrowUpRight 
 import Gallery, { type Shot } from "@/components/Gallery";
 import IntroVideoSection from "@/components/IntroVideo";
 import HeroPortrait from "@/components/HeroPortrait";
-import ScrollLine from "@/components/ScrollLine";
+import SectionNav from "@/components/SectionNav";
+import Explorer from "@/components/Explorer";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -63,13 +64,50 @@ const timeline = [
 ];
 
 const credentials = [
-  "AI & Automation Specialist (3+ years)",
+  "AI Engineer & AI Automation Specialist (3+ years)",
+  "LLM applications with Claude, OpenAI GPT and Google Gemini",
+  "Agentic AI, multi-agent orchestration and MCP server development",
+  "RAG pipelines, embeddings, semantic search and vector databases",
+  "LLM fine-tuning, prompt and context engineering",
+  "Full-stack AI products with Next.js, TypeScript, Python and Postgres",
+  "Workflow automation with n8n, Make.com and Google Apps Script",
   "Founder, EasyTech Academy",
   "1500+ individuals trained",
   "10+ organizations consulted",
-  "Expert in n8n, Make.com & Claude AI",
-  "Google Apps Script practitioner",
   "Trusted by teams across multiple industries",
+];
+
+const builds = [
+  { t: "AI products and platforms", d: "A customer-engagement platform, a social publisher, an AI video studio, a proposal and outreach system and AI voice interviews." },
+  { t: "Agentic AI and MCP", d: "AI agents that use tools and complete multi-step work, including a custom MCP server that lets Claude draft, schedule and publish social posts." },
+  { t: "RAG and knowledge systems", d: "A PDF knowledge assistant and support chatbots that answer from your own documents instead of guessing." },
+  { t: "Voice and conversational agents", d: "Voice agents, website assistants, WhatsApp chatbots, lead qualification and booking agents." },
+  { t: "Learning platforms", d: "Learning management systems with payments, student and admin portals and verifiable certificates, plus AI-assisted admissions and an insurance LMS." },
+  { t: "Lead generation and outreach", d: "Pipelines that turn a plain-English request into verified leads, and AI email marketing that follows up for you." },
+  { t: "Business automation and data", d: "Invoicing, onboarding, document and reporting workflows, with Power BI dashboards and SQL data cleaning." },
+  { t: "Websites and web tools", d: "Websites for people and organisations, a tutoring marketplace, a productivity tracker and personalised flyer generators." },
+];
+
+const skillGroups = [
+  { label: "Generative AI and LLMs", items: ["Claude", "OpenAI GPT", "Google Gemini", "Prompt engineering", "Context engineering", "Fine-tuning", "Structured outputs", "Function calling", "Hallucination mitigation", "Grounded generation"] },
+  { label: "Agentic AI and MCP", items: ["AI agents", "Multi-agent orchestration", "Agentic workflows", "MCP servers", "Claude Code", "Streaming responses", "Voice agents", "Human-in-the-loop"] },
+  { label: "RAG and search", items: ["Retrieval-augmented generation", "Embeddings", "Semantic search", "Document chunking", "Pinecone", "FAISS", "ChromaDB", "Supabase Vector"] },
+  { label: "AI product engineering", items: ["Python", "LangChain", "Streamlit", "TypeScript", "Next.js", "React", "Node.js", "Django REST", "REST APIs", "Webhooks", "OAuth 2.0", "Paystack"] },
+  { label: "Automation and integration", items: ["n8n", "Make.com", "Zapier", "Google Apps Script", "Power Automate", "Event-driven pipelines"] },
+  { label: "Data, cloud and security", items: ["PostgreSQL", "Supabase", "MySQL", "SQL Server", "Power BI", "Vercel", "Render", "Docker", "GitHub", "Row-level security", "Encryption at rest"] },
+];
+
+const education = [
+  { t: "Master of Information Technology (Artificial Intelligence)", d: "MIVA Open University · in progress" },
+  { t: "MSc, Statistics", d: "University of Lagos" },
+  { t: "BSc, Mathematics Education", d: "University of Nigeria, Nsukka" },
+];
+
+const certifications = [
+  { t: "Claude Code", d: "Anthropic · 2026" },
+  { t: "Certified Data Protection Officer", d: "2026" },
+  { t: "Career Essentials in Generative AI", d: "Microsoft & LinkedIn · 2025" },
+  { t: "Google Data Analytics Professional Certificate", d: "Google · 2023" },
 ];
 
 const shots: Shot[] = [
@@ -145,6 +183,21 @@ const principles = [
   { t: "Handed over, not hidden", d: "I train your team so the system is yours, not a black box you depend on me for." },
 ];
 
+const NAV = [
+  { id: "journey", label: "Journey" },
+  { id: "built", label: "What I have built" },
+  { id: "skills", label: "Skills" },
+  { id: "field", label: "In the field" },
+  { id: "credentials", label: "Credentials" },
+  { id: "approach", label: "How I work" },
+];
+
+const Chips = ({ items }: { items: string[] }) => (
+  <ul className="flex flex-wrap gap-2">
+    {items.map((t) => <li key={t} className="svc-tool">{t}</li>)}
+  </ul>
+);
+
 export default function AboutPage() {
   return (
     <>
@@ -219,112 +272,121 @@ export default function AboutPage() {
         lead="From the classroom to building automation for businesses. A short introduction, from me."
       />
 
+      <SectionNav items={NAV} />
+
       {/* ── Career Timeline ───────────────────────────────────── */}
-      <section className="section-padding" style={{ backgroundColor: "var(--bg-surface, var(--bg))" }}>
+      <section id="journey" data-anchor className="section-padding" style={{ backgroundColor: "var(--bg-surface, var(--bg))" }}>
         <div className="container-wide px-4 sm:px-6 lg:px-8 mx-auto">
-          <div className="text-center mb-16">
-            <span className="badge badge-blue mb-4">Career Journey</span>
-            <h2 className="text-4xl sm:text-5xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>From Classroom to AI</h2>
-            <p className="max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-              A story of continuous learning, transformation, and building intelligent systems.
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow">Career journey</span>
+            <h2 className="mb-4">From classroom to AI</h2>
+            <p className="section-lead">Choose a stage to see what I did and the tools I used.</p>
+          </div>
+          <Explorer
+            label="Career stages"
+            start={timeline.length - 1}
+            items={timeline.map((item) => ({
+              label: item.role,
+              note: item.isCurrent ? `${item.year} · now` : item.year,
+              panel: (
+                <>
+                  <h3 className="mb-3" style={{ fontSize: "clamp(1.5rem,2.6vw,2rem)" }}>{item.role}</h3>
+                  <p className="mb-5 leading-relaxed" style={{ color: "var(--text-muted)" }}>{item.desc}</p>
+                  {item.impact && <p className="svc-fit mb-5">{item.impact}</p>}
+                  {"toolGroups" in item && item.toolGroups ? (
+                    <div className="space-y-4">
+                      {item.toolGroups.map((g) => (
+                        <div key={g.label}>
+                          <p className="mono-label mb-2">{g.label}</p>
+                          <Chips items={g.items} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : item.tools.length > 0 ? <Chips items={item.tools} /> : null}
+                  {"focus" in item && item.focus && (
+                    <>
+                      <p className="mono-label mb-2">Current focus</p>
+                      <Chips items={item.focus} />
+                      <p className="mono-label mt-5 mb-2">What it aims to do</p>
+                      <Chips items={item.outcomes ?? []} />
+                    </>
+                  )}
+                </>
+              ),
+            }))}
+          />
+        </div>
+      </section>
+
+      {/* ── What I have built ────────────────────────────────── */}
+      <section id="built" data-anchor className="section-padding">
+        <div className="container-wide px-4 sm:px-6 lg:px-8 mx-auto">
+          <div className="max-w-2xl mb-12">
+            <span className="eyebrow">What I have built</span>
+            <h2 className="mb-4">From AI agents to full platforms</h2>
+            <p className="section-lead">
+              I design, build and deploy AI products from the first requirement to the live system.
             </p>
           </div>
-
-          <div className="relative max-w-4xl mx-auto">
-            <ScrollLine className="left-6 sm:left-8" />
-
-            <div className="space-y-8">
-              {timeline.map((item, i) => (
-                <Reveal key={i} variant={i % 2 === 0 ? "left" : "right"}>
-                <div className="relative pl-16 sm:pl-20">
-                  <div
-                    className={`absolute left-3 sm:left-5 top-6 w-6 h-6 rounded-full flex items-center justify-center shadow-lg ${item.isCurrent ? "pulse-dot" : ""}`}
-                    style={{
-                      backgroundColor: item.isCurrent ? "var(--success)" : "var(--primary)",
-                      boxShadow: `0 0 12px ${item.isCurrent ? "color-mix(in srgb, var(--success) 45%, transparent)" : "var(--primary-line)"}`,
-                    }}
-                  >
-                    <div className="w-2 h-2 rounded-full bg-white" />
-                  </div>
-
-                  <div className="card p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1"
-                    style={{ borderColor: item.isCurrent ? "color-mix(in srgb, var(--success) 26%, transparent)" : "var(--primary-soft)" }}>
-                    <div className="flex flex-wrap items-center gap-3 mb-3">
-                      <span className="text-xs font-bold px-3 py-1 rounded-full"
-                        style={{
-                          backgroundColor: item.isCurrent ? "var(--success-soft)" : "var(--primary-soft)",
-                          color: item.isCurrent ? "var(--success)" : "var(--primary-text)",
-                        }}>
-                        {item.year}
-                      </span>
-                      {item.isCurrent && (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: "var(--success-soft)", color: "var(--success)" }}>
-                          Current
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>{item.role}</h3>
-                    <p className="mb-4 leading-relaxed" style={{ color: "var(--text-muted)" }}>{item.desc}</p>
-
-                    {item.impact && (
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg mb-4 text-sm font-semibold"
-                        style={{ backgroundColor: "var(--primary-soft)", color: "var(--primary-text)" }}>
-                        ✦ {item.impact}
-                      </div>
-                    )}
-
-                    {"toolGroups" in item && item.toolGroups ? (
-                      <div className="space-y-3">
-                        {item.toolGroups.map((g) => (
-                          <div key={g.label}>
-                            <p className="text-xs font-bold mb-1.5" style={{ color: "var(--primary-text)" }}>→ {g.label}</p>
-                            <div className="flex flex-wrap gap-2">
-                              {g.items.map((t) => (
-                                <span key={t} className="px-2.5 py-1 rounded-lg text-xs font-medium"
-                                  style={{ backgroundColor: "var(--primary-soft)", color: "var(--primary-text)", border: "1px solid var(--primary-line)" }}>
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : item.tools && item.tools.length > 0 ? (
-                      <div className="flex flex-wrap gap-2">
-                        {item.tools.map((t) => (
-                          <span key={t} className="px-2.5 py-1 rounded-lg text-xs font-medium"
-                            style={{ backgroundColor: "var(--primary-soft)", color: "var(--primary-text)", border: "1px solid var(--primary-line)" }}>
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-
-                    {"focus" in item && item.focus && (
-                      <div className="mt-4">
-                        <p className="text-xs font-bold mb-2" style={{ color: "var(--success)" }}>Current Focus Areas</p>
-                        <div className="flex flex-wrap gap-2">
-                          {item.focus.map((f) => (
-                            <span key={f} className="px-2.5 py-1 rounded-lg text-xs font-bold"
-                              style={{ backgroundColor: "var(--success-soft)", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 26%, transparent)" }}>
-                              {f}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {builds.map((b, i) => (
+              <Reveal key={b.t} delay={(i % 4) * 70}>
+                <div className="card card-hover p-6 h-full" style={{ borderTop: "3px solid var(--primary-fill)" }}>
+                  <h3 className="mb-2">{b.t}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{b.d}</p>
                 </div>
-                </Reveal>
-              ))}
-            </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link href="/projects" className="btn-secondary">
+              See the projects <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Skills ───────────────────────────────────────────── */}
+      <section id="skills" data-anchor className="section-padding section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
+        <div className="container-wide px-4 sm:px-6 lg:px-8 mx-auto">
+          <div className="max-w-2xl mb-12">
+            <span className="eyebrow">Technical skills</span>
+            <h2>AI engineering, end to end</h2>
+          </div>
+          <Explorer
+            layout="top"
+            label="Skill areas"
+            items={skillGroups.map((g) => ({
+              label: g.label,
+              panel: (
+                <>
+                  <h3 className="mb-5">{g.label}</h3>
+                  <Chips items={g.items} />
+                </>
+              ),
+            }))}
+          />
+
+          <div className="grid gap-5 lg:grid-cols-2 mt-5">
+            {[{ label: "Education", items: education }, { label: "Certifications", items: certifications }].map((g) => (
+              <div key={g.label} className="card p-6">
+                <h3 className="mb-4">{g.label}</h3>
+                <ul className="space-y-3">
+                  {g.items.map((it) => (
+                    <li key={it.t}>
+                      <p className="font-semibold text-sm" style={{ color: "var(--text-primary)" }}>{it.t}</p>
+                      <p className="text-sm" style={{ color: "var(--text-muted)" }}>{it.d}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── In the field ──────────────────────────────────────── */}
-      <section className="section-padding">
+      <section id="field" data-anchor className="section-padding">
         <div className="container-wide px-4 sm:px-6 lg:px-8 mx-auto">
           <div className="max-w-2xl mb-12">
             <span className="eyebrow">In the field</span>
@@ -340,7 +402,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Credentials + Mission ─────────────────────────────── */}
-      <section className="section-padding">
+      <section id="credentials" data-anchor className="section-padding">
         <div className="container-wide px-4 sm:px-6 lg:px-8 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div>
@@ -381,7 +443,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── How I work ───────────────────────────────────────── */}
-      <section className="section-padding section-alt" style={{ borderTop: "1px solid var(--border)" }}>
+      <section id="approach" data-anchor className="section-padding section-alt" style={{ borderTop: "1px solid var(--border)" }}>
         <div className="container-wide px-4 sm:px-6 lg:px-8 mx-auto">
           <Reveal>
             <h2 className="text-center mb-10" style={{ fontSize: "clamp(1.8rem,3.5vw,2.5rem)" }}>How I work</h2>

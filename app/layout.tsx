@@ -14,6 +14,8 @@ import MagneticButtons from "@/components/MagneticButtons";
 import MusicToggle from "@/components/MusicToggle";
 import RoomCta from "@/components/RoomCta";
 import FaviconSpin from "@/components/FaviconSpin";
+import LogoMark from "@/components/LogoMark";
+import GlassCursor from "@/components/GlassCursor";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -146,6 +148,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <MagneticButtons />
             <WhatsAppFAB />
             <NewsletterPopup />
+            <GlassCursor />
+            {/* Faint logo behind the reading area. ChromeGate keeps it out of the 3D room. */}
+            <div className="watermark" aria-hidden>
+              <LogoMark size={560} />
+            </div>
           </ChromeGate>
         </ThemeProvider>
         {/* Privacy-friendly visitor analytics (page views, referrers, top pages).
