@@ -91,14 +91,13 @@ export default function SceneIntro({ onDone, onOpening, ready = true, sound = tr
               <div className="intro-light" />
               <div className="door door-l">
                 <i className="hinge h1" /><i className="hinge h2" /><i className="hinge h3" />
-                <i className="peephole" />
                 <button type="button" className="knocker" tabIndex={-1} onClick={knock} aria-hidden><i /><b /></button>
                 <span className="handle"><b className="plate" /><b className="lever" /><b className="keyhole" /></span>
                 <i className="kick" />
               </div>
               <div className="door door-r">
                 <i className="hinge h1" /><i className="hinge h2" /><i className="hinge h3" />
-                <i className="slot" />
+                <button type="button" className="knocker" tabIndex={-1} onClick={knock} aria-hidden><i /><b /></button>
                 <span className="handle"><b className="plate" /><b className="lever" /><b className="keyhole" /></span>
                 <i className="kick" />
               </div>

@@ -13,6 +13,7 @@ import ChromeGate from "@/components/ChromeGate";
 import MagneticButtons from "@/components/MagneticButtons";
 import MusicToggle from "@/components/MusicToggle";
 import RoomCta from "@/components/RoomCta";
+import FaviconSpin from "@/components/FaviconSpin";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -150,6 +151,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Privacy-friendly visitor analytics (page views, referrers, top pages).
             Requires Web Analytics to be enabled in the Vercel project settings. */}
         <Analytics />
+        <FaviconSpin />
       </body>
     </html>
   );

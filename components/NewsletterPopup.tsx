@@ -19,7 +19,7 @@ import { subscribe, isValidEmail } from "@/lib/newsletter";
 
 const SUBSCRIBED_KEY = "pf_newsletter_subscribed_v1"; // localStorage — permanent
 const DISMISSED_KEY = "pf_newsletter_dismissed_v1"; // sessionStorage — this visit
-const SCROLL_TRIGGER_PX = 500;
+const SCROLL_TRIGGER_PX = 2200;
 
 function safeGet(store: Storage | undefined, key: string): string | null {
   try {
@@ -159,7 +159,7 @@ export default function NewsletterPopup() {
           >
             <Mail className="w-5 h-5" style={{ color: "#fff" }} />
           </div>
-          <h2 id="nl-title" className="text-white" style={{ fontSize: "1.4rem", lineHeight: 1.25 }}>
+          <h2 id="nl-title" className="text-white" style={{ fontSize: "1.4rem", lineHeight: 1.25, color: "#fff" }}>
             Is your process worth automating? Find out free
           </h2>
         </div>

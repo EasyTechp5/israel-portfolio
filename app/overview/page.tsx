@@ -1,17 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Calendar, MessageCircle, ArrowRight, Bot, Zap, Users, TrendingUp,
-  CheckCircle2, Star, Search, PenTool, Rocket, LifeBuoy, Quote,
+  CheckCircle2, Search, PenTool, Rocket, LifeBuoy, Quote,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import IntroVideoSection from "@/components/IntroVideo";
-import HeroBackdrop from "@/components/HeroBackdrop";
-import HeroPortrait from "@/components/HeroPortrait";
-import Typewriter from "@/components/Typewriter";
 import CountUp from "@/components/CountUp";
-import AnimatedWords from "@/components/AnimatedWords";
-import IssueBar from "@/components/IssueBar";
 import FeaturedWork from "@/components/FeaturedWork";
 
 import type { Metadata } from "next";
@@ -66,12 +62,6 @@ const process = [
   { icon: LifeBuoy, step: "04", title: "Support", desc: "Post-launch monitoring and refinements, so the system keeps performing as your business grows." },
 ];
 
-const tools = [
-  "n8n", "Make.com", "Claude AI", "OpenAI", "Google Apps Script", "LangChain",
-  "Supabase", "Airtable", "Zapier", "Power Automate", "WhatsApp API", "Streamlit",
-  "Docker", "Python", "Power BI", "Telegram API",
-];
-
 const testimonials = [
   {
     text: "Israel built an automation that processes all our client onboarding. What used to take three hours now takes zero human time.",
@@ -117,88 +107,56 @@ export default function OverviewPage() {
   return (
     <>
       {/* ══════════════ HERO ══════════════ */}
-      <section className="relative overflow-hidden" style={{ paddingTop: "8rem", paddingBottom: "5rem" }}>
-        <div className="absolute inset-0 grid-bg pointer-events-none" aria-hidden />
-        <HeroBackdrop opacity={0.35} />
-        <div className="glow" style={{ top: "-6rem", left: "-8rem", width: "34rem", height: "34rem", background: "var(--primary)" }} aria-hidden />
-        <div className="glow" style={{ bottom: "-10rem", right: "-6rem", width: "28rem", height: "28rem", background: "var(--primary)" }} aria-hidden />
-
-        <div className="container-wide relative">
-          <div className="hero-in">
-            <IssueBar />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-            {/* Copy */}
-            <div className="lg:col-span-7">
-              <h1 className="mb-6">
-                <AnimatedWords text="I build AI systems that make your business" />{" "}
-                <span className="word-in" style={{ "--w": 8 } as React.CSSProperties}>
-                  <span className="mark-swipe">run itself</span>
-                </span>
-              </h1>
-
-              <Typewriter
-                text="I design intelligent automation that removes manual work, train teams to use AI effectively, and help businesses scale — faster, leaner, smarter."
-                startDelay={1100}
-                className="text-lg sm:text-xl leading-relaxed max-w-2xl"
-                style={{ color: "var(--text-muted)" }}
-              />
-
-            </div>
-
-            {/* Portrait */}
-            <div className="lg:col-span-5">
-              <div className="hero-in" style={{ "--in-delay": "200ms" } as React.CSSProperties}>
-                <HeroPortrait alt="Israel Afolabi, AI Engineer and Automation Specialist" priority />
+      <section style={{ paddingTop: "6.5rem", paddingBottom: "3rem" }}>
+        <div className="container-wide">
+          <div className="ov-hero hero-in">
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="lg:col-span-7">
+                <span className="ov-kicker"><i aria-hidden /> Open for new projects</span>
+                <h1 className="mb-6">
+                  I build AI systems that make your business <em>run itself</em>
+                </h1>
+                <p className="ov-lead">
+                  I design automation that removes manual work, train teams to use AI well,
+                  and help businesses grow without piling more work on people.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a href={CAL} target="_blank" rel="noopener noreferrer" className="ov-btn ov-btn-solid">
+                    <Calendar className="w-[18px] h-[18px]" /> Book a free call
+                  </a>
+                  <Link href="/projects" className="ov-btn ov-btn-line">
+                    See my work <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="ov-photo">
+                  <Image
+                    src="/images/israel-hero.jpg"
+                    alt="Israel Afolabi, AI Engineer and Automation Specialist"
+                    fill
+                    sizes="23rem"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Stats strip */}
-          <div className="hero-in" style={{ "--in-delay": "340ms" } as React.CSSProperties}>
-            <dl
-              className="mt-20 grid grid-cols-2 lg:grid-cols-4"
-              style={{ borderBlock: "1px solid var(--border-strong)" }}
-            >
-              {stats.map((s, i) => (
-                <div
-                  key={s.label}
-                  className={`flex flex-col-reverse justify-end px-5 py-8 ${i % 2 === 1 ? "border-l" : ""} ${i > 0 ? "lg:border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""}`}
-                >
-                  <dt className="mono-label" style={{ letterSpacing: "0.1em" }}>{s.label}</dt>
-                  <dd
-                    className="mb-1.5 text-[1.9rem] sm:text-5xl"
-                    style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)", letterSpacing: "-0.03em", lineHeight: 1.05 }}
-                  >
-                    <CountUp value={s.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <dl className="ov-stats">
+            {stats.map((s) => (
+              <div key={s.label} className="ov-stat">
+                <dt className="mono-label" style={{ letterSpacing: "0.1em" }}>{s.label}</dt>
+                <dd><CountUp value={s.value} /></dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* ══════════════ INTRO VIDEO ══════════════ */}
       <IntroVideoSection />
-
-      {/* ══════════════ TOOL MARQUEE ══════════════ */}
-      <section className="py-12 section-alt" style={{ borderBlock: "1px solid var(--border)" }}>
-        <div className="container-wide">
-          <p className="mono-label text-center mb-8">
-            Built with the tools that power modern business
-          </p>
-        </div>
-        <div className="marquee-mask overflow-hidden">
-          <div className="marquee-track gap-3">
-            {[...tools, ...tools].map((t, i) => (
-              <span key={i} className="chip flex-shrink-0" style={{ backgroundColor: "var(--bg)" }}>{t}</span>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ══════════════ SERVICES ══════════════ */}
       <section id="services" className="section-padding">

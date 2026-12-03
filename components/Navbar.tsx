@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import LogoMark from "@/components/LogoMark";
 import { usePathname } from "next/navigation";
 import { Calendar, ArrowRight, MessageCircle } from "lucide-react";
 
@@ -119,15 +119,7 @@ export default function Navbar() {
         >
           {/* Wordmark */}
           <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0 justify-self-start" aria-label="Israel Afolabi — home">
-            <Image
-              src="/images/israel-logo.jpg"
-              alt=""
-              width={40}
-              height={40}
-              priority
-              className="h-10 w-10 flex-shrink-0 rounded-full object-cover transition-transform group-hover:scale-105"
-              style={{ boxShadow: "0 0 0 2px var(--bg), 0 0 0 3.5px var(--primary-fill), var(--shadow-brand)" }}
-            />
+            <LogoMark size={44} className="transition-transform group-hover:scale-105" />
             <span
               className="font-bold text-[0.9375rem] tracking-tight leading-none hidden sm:block"
               style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}

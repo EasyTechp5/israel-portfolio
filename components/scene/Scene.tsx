@@ -8,6 +8,7 @@ import { ArrowRight, BarChart3, Play, BookOpen, Briefcase, Calendar, CalendarDay
 import { allPosts } from "@/lib/posts";
 import { sfx, startAmbient, stopAmbient } from "@/lib/ambient";
 import Typewriter from "@/components/Typewriter";
+import LogoMark from "@/components/LogoMark";
 import SceneIntro from "./SceneIntro";
 import ScenePanel from "./ScenePanels";
 import Stage2D from "./Stage2D";
@@ -252,7 +253,7 @@ export default function Scene({ children }: { children?: React.ReactNode }) {
             <span className="scene-burger" data-open={menu} aria-hidden><i /><i /></span>
             <span className="sr-only">{menu ? "Close contents" : "Open contents"}</span>
           </button>
-          <span className="scene-name">Israel Afolabi</span>
+          <span className="scene-name"><LogoMark size={28} />Israel Afolabi</span>
           <div className="flex items-center gap-2">
             <a href={links.cal} target="_blank" rel="noopener noreferrer" className="scene-btn scene-cta">
               <Calendar className="h-4 w-4" /> <span>Book a call</span>
